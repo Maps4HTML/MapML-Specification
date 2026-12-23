@@ -339,6 +339,7 @@
               <li class="llm"><time>2026-11-13</time>: Replace the search interface keyboard list with outcome-based keyboard requirements.</li>
               <li class="llm"><time>2026-12-22</time>: Specify hreflang attribute usage for linked resources.</li>
               <li class="llm"><time>2026-12-22</time>: Allow several title elements in different languages: the user agent uses the one whose language best matches the map's.</li>
+              <li class="llm"><time>2026-12-22</time>: Allow several mapcaption elements in different languages: the user agent names the map with the one whose language best matches the map's.</li>
             </ol>
           </details>
         </section>
@@ -410,7 +411,7 @@
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-contexts">Contexts in which this element can be used</a>:</dt>
         <dd>In <a href="#dfn-local-content">local HTML content</a>, where <a href="https://html.spec.whatwg.org/multipage/dom.html#embedded-content-2">embedded content</a> is expected.</dd>
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-content-model">Content model</a>:</dt>
-        <dd>Zero or more <a href="#the-layer-element"><code>layer</code></a> elements, preceded or followed by zero or one <a href="#the-mapcaption-element"><code>mapcaption</code></a> elements.</dd>
+        <dd>Zero or more <a href="#the-layer-element"><code>layer</code></a> elements, preceded or followed by zero or one <a href="#the-mapcaption-element"><code>mapcaption</code></a> elements<span class="llm"> (or several, in different languages)</span>.</dd>
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes">Content attributes</a>:</dt>
         <dd><a href="https://html.spec.whatwg.org/multipage/dom.html#global-attributes">Global attributes</a>.</dd>
         <dd id="attr-mapviewer-zoom"><code>zoom</code> — A non-negative integer zoom value.</dd>
@@ -921,7 +922,7 @@ start =
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-categories">Categories</a>:</dt>
         <dd>None.</dd>
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-contexts">Contexts in which this element can be used</a>:</dt>
-        <dd>In <a href="#dfn-local-content">local HTML content</a>, as the first or last child of a <a href="#the-mapviewer-element"><code>mapviewer</code></a> element.</dd>
+        <dd>In <a href="#dfn-local-content">local HTML content</a>, as the first or last child of a <a href="#the-mapviewer-element"><code>mapviewer</code></a> element<span class="llm">; several <code>mapcaption</code> elements in different languages are together its first or last children</span>.</dd>
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-content-model">Content model</a>:</dt>
         <dd><a href="https://html.spec.whatwg.org/multipage/dom.html#phrasing-content-2">Phrasing content</a>.</dd>
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes">Content attributes</a>:</dt>
@@ -971,6 +972,12 @@ start =
         <p>In other situations, the <code>mapcaption</code> element allows the 
         author to describe the central reason for the map. Often that reason is a
         combination of a location and a theme.</p>
+        <p class="llm">A <a href="#the-mapviewer-element"><code>mapviewer</code></a>'s <code>mapcaption</code> children may be alternatives to one another in
+          different languages, as a <a href="#the-layer-element"><code>layer</code></a>'s <a href="#the-title-element"><code>title</code></a> elements may be:
+          the user agent names the map with the one whose language best matches the <a href="#dfn-map-language">map's language</a>, chosen as
+          a <code>title</code> is, and with the first when there is only one language. As in [[HTML]], the language of a <code>mapcaption</code>
+          is given by its <code>lang</code> attribute or, without one, by that of its nearest ancestor that has one, such as the
+          <code>mapviewer</code>.</p>
       </section>
       <section>
         <h4>The <code>&lt;<dfn id="the-layer-element">layer</dfn>&gt;</code> element</h4>
