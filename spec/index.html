@@ -341,6 +341,7 @@
               <li class="llm"><time>2026-12-22</time>: Allow several title elements in different languages: the user agent uses the one whose language best matches the map's.</li>
               <li class="llm"><time>2026-12-22</time>: Allow several mapcaption elements in different languages: the user agent names the map with the one whose language best matches the map's.</li>
               <li class="llm"><time>2026-12-23</time>: Allow several featurecaption elements in different languages: the user agent uses the one whose language best matches the map's.</li>
+              <li class="llm"><time>2026-12-23</time>: Add the <code>srclang</code> attribute to <code>layer</code>: layers with <code>srclang</code>, or local layers with their own <code>lang</code>, are alternatives in different languages, and the user agent uses only those in the language that best matches the map's.</li>
             </ol>
           </details>
         </section>
@@ -994,6 +995,8 @@ start =
         <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes">Content attributes</a>:</dt>
         <dd><a href="https://html.spec.whatwg.org/multipage/dom.html#global-attributes">Global attributes</a>.</dd>
         <dd id="attr-layer-src"><code>src</code> — The URL of the layer resource.</dd>
+        <dd id="attr-layer-srclang" class="llm"><code>srclang</code> — The language of the layer resource at <a href="#attr-layer-src"><code>src</code></a>, a valid
+          <a href="https://www.rfc-editor.org/rfc/rfc5646">BCP 47</a> language tag. See <a href="#layer-languages">Layers in different languages</a>.</dd>
         <dd id="attr-layer-label"><code>label</code> — A label for the layer in the layer control, 
           if the layer is not <a href="#attr-layer-hidden"><code>hidden</code></a>. The map author's <a href="#the-title-element"><code>title</code></a> element takes precedence over <code>label</code>, if available.<span class="llm"> Of several <code>title</code> elements in different languages, the one in the language that best matches the map's
           takes precedence, whatever its language: <code>label</code> is used only when there is no <code>title</code> element.</span></dd>
@@ -1044,6 +1047,7 @@ start =
             [HTMLConstructor] constructor();
             
                      attribute DOMString <a href="#attr-layer-src">src</a>;
+                     <span class="llm">attribute DOMString <a href="#attr-layer-srclang">srclang</a>;</span>
                      attribute DOMString <a href="#attr-layer-label">label</a>;
                      attribute boolean <a href="#attr-layer-checked">checked</a>;
             readonly attribute boolean <a href="#attr-layer-disabled">disabled</a>;
@@ -1072,6 +1076,23 @@ start =
         the <a href="#attr-layer-checked"><code>checked</code></a> boolean attribute and corresponding property.  If checked, the <a href="#the-layer-element"><code>layer</code></a> is drawn on the map in the sequence it is found in the parent element; if not <a href="#attr-layer-checked"><code>checked</code></a>
         the <a href="#the-layer-element"><code>layer</code></a> is not drawn but should remain visible in the <a href="#the-mapviewer-element"><code>mapviewer</code></a> element's representation of <code>controls</code> in an "unchecked" state.</p>
         <p>The <a href="#attr-layer-src"><code>src</code></a> attribute value is the URL of a web resource encoded in <a href="#structure">Map Markup Language</a>.</p>
+        <p class="llm" id="layer-languages">
+          A <a href="#the-mapviewer-element"><code>mapviewer</code></a> element's child <a href="#the-layer-element"><code>layer</code></a> elements may offer the same layer in
+          different languages. The <dfn id="dfn-layer-language" class="lint-ignore">language of a layer</dfn> is, for a <code>layer</code> with a <a href="#attr-layer-src"><code>src</code></a>
+          attribute, the value of its <a href="#attr-layer-srclang"><code>srclang</code></a> attribute, as for the <code>srclang</code> attribute of the [[HTML]]
+          <a href="https://html.spec.whatwg.org/multipage/media.html#the-track-element"><code>track</code></a> element; and for a <code>layer</code> without
+          <code>src</code>, the value of its own <code>lang</code> attribute, one it inherits from an ancestor not counting. A <code>layer</code> whose language is
+          absent or empty is not one of the alternatives, and the user agent always uses it. The <code>layer</code> elements that have a language are alternatives to
+          one another in different languages: of their languages, the user agent chooses the one that best matches the <a href="#dfn-map-language">map's language</a>,
+          compared as <a href="#attr-link-hreflang"><code>hreflang</code></a> values are, and uses only the <code>layer</code> elements in that language. It does not
+          fetch, draw or present in the layer control a <code>layer</code> in another language, whatever its <a href="#attr-layer-checked"><code>checked</code></a>
+          state, and does not use it while it remains in the document, even if the map's language or its <code>src</code> changes. A <code>layer</code> is chosen or not
+          when it is inserted into the <code>mapviewer</code>, among the <code>mapviewer</code>'s child <code>layer</code> elements at that time.
+        </p>
+        <p class="note llm"><em>Give <code>srclang</code>, or <code>lang</code> on a <code>layer</code> element with <a href="#dfn-local-content">local content</a>, only
+          to a layer that has alternatives in other languages: a layer offered in one language only, with a language of its own, is not used in a map whose language
+          another layer matches better. The language of such a layer's content is better given by the <code>lang</code> attribute of its content elements, or, for
+          <a href="#dfn-remote-content">remote content</a>, of its <a href="#the-mapml-element"><code>mapml</code></a> element.</em></p>
         <p>The <a href="#attr-layer-hidden"><code>hidden</code></a> boolean attribute can be set to remove the <a href="#the-layer-element"><code>layer</code></a> from the <em>map layer control, but it will remain displayed on the map</em>.  In order to
         remove the <a href="#the-layer-element"><code>layer</code></a> from the map display, it can have its <a href="#attr-layer-checked"><code>checked</code></a> property toggled, or be removed from the DOM.</p>
         <p>The <a href="#attr-layer-label"><code>label</code></a> attribute sets 
@@ -2155,7 +2176,9 @@ start =
           A <a href="#the-link-element"><code>link</code></a> element without <code>hreflang</code> is not one of them.
           When <code>rel=alternate</code> is used together with the <code>hreflang</code> attribute, the user agent may load the alternate in the map's language
           in place of the current content, as for an alternate in the map's projection, unless the current content is in that language: the language of the
-          <code>rel=alternate</code> link whose destination is the current document (a document should list itself among its alternates), or, for
+          <code>rel=alternate</code> link whose destination is the current document (a document should list itself among its alternates), <span class="llm">else, for
+          <a href="#dfn-remote-content">remote content</a>, the <a href="#attr-layer-srclang"><code>srclang</code></a> attribute of its
+          <a href="#the-layer-element"><code>layer</code></a> element,</span> or, for
           <a href="#dfn-local-content">local content</a>, the <code>lang</code> attribute of its <a href="#the-layer-element"><code>layer</code></a> element.
         </p>
         <p>
