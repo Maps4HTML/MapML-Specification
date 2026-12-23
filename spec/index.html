@@ -340,6 +340,7 @@
               <li class="llm"><time>2026-12-22</time>: Specify hreflang attribute usage for linked resources.</li>
               <li class="llm"><time>2026-12-22</time>: Allow several title elements in different languages: the user agent uses the one whose language best matches the map's.</li>
               <li class="llm"><time>2026-12-22</time>: Allow several mapcaption elements in different languages: the user agent names the map with the one whose language best matches the map's.</li>
+              <li class="llm"><time>2026-12-23</time>: Allow several featurecaption elements in different languages: the user agent uses the one whose language best matches the map's.</li>
             </ol>
           </details>
         </section>
@@ -2963,7 +2964,7 @@ start =
           <dd>In <a href="#dfn-remote-content">remote content</a>, as a child of the <a href="#the-body-element"><code>body</code></a> element.</dd>
           <dd>In <a href="#dfn-local-content">local content</a>, as a child of the <a href="#the-layer-element"><code>layer</code></a> element.</dd>
           <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-content-model">Content model</a>:</dt>
-          <dd>Optional <a href="#the-featurecaption-element"><code>featurecaption</code></a> element, 
+          <dd>Optional <a href="#the-featurecaption-element"><code>featurecaption</code></a> element<span class="llm"> (or several, in different languages)</span>, 
             optional <a href="#the-geometry-element"><code>geometry</code></a> element, 
             optional <a href="#the-properties-element"><code>properties</code></a> element.</dd>
           <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes">Content attributes</a>:</dt>
@@ -3026,7 +3027,7 @@ start =
           <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-categories">Categories</a>:</dt>
           <dd>Feature data.</dd>
           <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-contexts">Contexts in which this element can be used</a>:</dt>
-          <dd>As a child of a <a href="#the-feature-element"><code>feature</code></a> element containing no other <a href="#the-featurecaption-element"><code>featurecaption</code></a> elements.</dd>
+          <dd>As a child of a <a href="#the-feature-element"><code>feature</code></a> element containing no other <a href="#the-featurecaption-element"><code>featurecaption</code></a> elements<span class="llm">, or only others in different languages</span>.</dd>
           <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-content-model">Content model</a>:</dt>
           <dd><a href="https://html.spec.whatwg.org/multipage/dom.html#text-content">Text</a> that is not <a href="https://html.spec.whatwg.org/multipage/dom.html#inter-element-whitespace">inter-element whitespace</a>.</dd>
           <dt><a href="https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes">Content attributes</a>:</dt>
@@ -3079,6 +3080,14 @@ start =
           represents a caption for the contents of the 
           <a href="#the-featurecaption-element"><code>featurecaption</code></a> element's 
           parent <a href="#the-feature-element"><code>feature</code></a> element.
+        </p>
+        <p class="llm">
+          A <a href="#the-feature-element"><code>feature</code></a>'s <code>featurecaption</code> children may be alternatives to one another in
+          different languages, as a <a href="#the-layer-element"><code>layer</code></a>'s <a href="#the-title-element"><code>title</code></a> elements may be:
+          the user agent uses the one whose language best matches the <a href="#dfn-map-language">map's language</a>, chosen as a
+          <code>title</code> is. As for a <code>title</code>, the language of a <code>featurecaption</code> is given by its <code>lang</code> attribute
+          or, without one, by that of its nearest ancestor that has one: in <a href="#dfn-remote-content">remote content</a>, such as a
+          response to a query, the <a href="#the-mapml-element"><code>mapml</code></a> element of its document.
         </p>
         </section>
         <section>
