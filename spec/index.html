@@ -975,11 +975,8 @@ start =
         author to describe the central reason for the map. Often that reason is a
         combination of a location and a theme.</p>
         <p class="llm">A <a href="#the-mapviewer-element"><code>mapviewer</code></a>'s <code>mapcaption</code> children may be alternatives to one another in
-          different languages, as a <a href="#the-layer-element"><code>layer</code></a>'s <a href="#the-title-element"><code>title</code></a> elements may be:
-          the user agent names the map with the one whose language best matches the <a href="#dfn-map-language">map's language</a>, chosen as
-          a <code>title</code> is, and with the first when there is only one language. As in [[HTML]], the language of a <code>mapcaption</code>
-          is given by its <code>lang</code> attribute or, without one, by that of its nearest ancestor that has one, such as the
-          <code>mapviewer</code>.</p>
+          different languages: the user agent names the map with the one whose language best matches the <a href="#dfn-map-language">map's language</a>. As in [[HTML]], the language of a <code>mapcaption</code>
+          is given by its <code>lang</code> attribute or, without one, by that of its nearest ancestor that has one, such as the <code>mapviewer</code>.</p>
       </section>
       <section>
         <h4>The <code>&lt;<dfn id="the-layer-element">layer</dfn>&gt;</code> element</h4>
@@ -1081,12 +1078,11 @@ start =
           different languages. The <dfn id="dfn-layer-language" class="lint-ignore">language of a layer</dfn> is, for a <code>layer</code> with a <a href="#attr-layer-src"><code>src</code></a>
           attribute, the value of its <a href="#attr-layer-srclang"><code>srclang</code></a> attribute, as for the <code>srclang</code> attribute of the [[HTML]]
           <a href="https://html.spec.whatwg.org/multipage/media.html#the-track-element"><code>track</code></a> element; and for a <code>layer</code> without
-          <code>src</code>, the value of its own <code>lang</code> attribute, one it inherits from an ancestor not counting. A <code>layer</code> whose language is
+          <code>src</code>, the value of its own <code>lang</code> attribute; a <code>lang</code> value it inherits from an ancestor does not count. A <code>layer</code> whose language is
           absent or empty is not one of the alternatives, and the user agent always uses it. The <code>layer</code> elements that have a language are alternatives to
-          one another in different languages: of their languages, the user agent chooses the one that best matches the <a href="#dfn-map-language">map's language</a>,
-          compared as <a href="#attr-link-hreflang"><code>hreflang</code></a> values are, and uses only the <code>layer</code> elements in that language. It does not
+          one another in different languages: of their languages, the user agent chooses the one that best matches the <a href="#dfn-map-language">map's language</a>. It does not
           fetch, draw or present in the layer control a <code>layer</code> in another language, whatever its <a href="#attr-layer-checked"><code>checked</code></a>
-          state, and does not use it while it remains in the document, even if the map's language or its <code>src</code> changes. A <code>layer</code> is chosen or not
+          state, and does not use it while it remains in the document, even if the <a href="#dfn-map-language">map's language</a> or its <code>src</code> changes. A <code>layer</code> is chosen or not
           when it is inserted into the <code>mapviewer</code>, among the <code>mapviewer</code>'s child <code>layer</code> elements at that time.
         </p>
         <p class="note llm"><em>Give <code>srclang</code>, or <code>lang</code> on a <code>layer</code> element with <a href="#dfn-local-content">local content</a>, only
@@ -1943,8 +1939,7 @@ start =
           A <a href="#the-layer-element"><code>layer</code></a>'s <a href="#the-title-element"><code>title</code></a> elements (the children of its <a href="#dfn-local-content">local content</a>, or of the
           <a href="#the-head-element"><code>head</code></a> of its <a href="#dfn-remote-content">remote content</a>) may be alternatives to one another in different languages, as
           multiple sibling <code>title</code> elements are in [[SVG2]]. The user agent uses the one whose <a href="https://html.spec.whatwg.org/multipage/dom.html#language">language</a>
-          best matches the <a href="#dfn-map-language">map's language</a>, compared as <a href="#attr-link-hreflang"><code>hreflang</code></a> values are, a <code>title</code>
-          whose language is unknown taking the place of <code>x-default</code>; of several in that language, the first. As in [[HTML]], the language of a <code>title</code> element
+          best matches the <a href="#dfn-map-language">map's language</a>. As in [[HTML]], the language of a <code>title</code> element
           is given by its <code>lang</code> attribute or, without one, by that of its nearest ancestor that has one: for local content, the <code>layer</code> element or one of
           its ancestors; for remote content, the <a href="#the-mapml-element"><code>mapml</code></a> element of its document.
         </p>
@@ -2164,29 +2159,31 @@ start =
           to provide a better user experience. For example, if an HTML author mistakenly enters the URL of an OSMTILE resource in their HTML <a href="#the-layer-element"><code>layer@src</code></a> attribute, but the <code>mapviewer</code> in which the layer takes part is
           declared to be <code>CBMTILE</code>, the MapML author can ease the potential for resultant confusion by providing appropriate <code>rel=alternate</code> links to equivalent MapML resources in other projections.
         </p>
-        <p>
+        <p class="llm">
           The <dfn id="attr-link-hreflang" class="lint-ignore"><code>hreflang</code></dfn> attribute value gives the language of the linked resource, and must be a valid
           <a href="https://www.rfc-editor.org/rfc/rfc5646">BCP 47</a> language tag. The private use tag <code>x-default</code> is not a language: it marks the
-          alternative to use when none is in the map's language, following the convention of
+          alternative to use when none is in the <a href="#dfn-map-language">map's language</a>, following the convention of
           <a href="https://developers.google.com/search/docs/specialty/international/localized-versions#xdefault">Google Search</a>. <a href="#the-link-element"><code>link</code></a>
           elements that have the same parent, the same <code>rel</code> value and an <code>hreflang</code> attribute are alternatives to one another in different languages:
           the user agent uses only those whose <code>hreflang</code> best matches the <dfn id="dfn-map-language">map's language</dfn>, and treats the others as disabled.
-          The best match is, compared case-insensitively, the map's language tag or its shortest prefix (<code>fr</code> for <code>fr-CA</code>), else a tag with the same
-          primary language subtag (<code>fr-FR</code> for <code>fr-CA</code>), else <code>x-default</code>, else <code>en</code>, else the first of the alternatives.
-          A <a href="#the-link-element"><code>link</code></a> element without <code>hreflang</code> is not one of them.
-          When <code>rel=alternate</code> is used together with the <code>hreflang</code> attribute, the user agent may load the alternate in the map's language
+          Comparing tags case-insensitively, the best match is the <a href="#dfn-map-language">map's language</a> tag itself, else the longest of its prefixes that is
+          present (<code>zh-Hant</code>, then <code>zh</code>, for <code>zh-Hant-TW</code>), else a tag that has the same primary language subtag as the
+          <a href="#dfn-map-language">map's language</a> (<code>fr-FR</code> for <code>fr-CA</code>, as both have the primary language subtag <code>fr</code>),
+          else <code>x-default</code>, else <code>en</code>, else the first of the alternatives.
+          A <a href="#the-link-element"><code>link</code></a> element without <code>hreflang</code> is not one of the alternatives.
+          When <code>rel=alternate</code> is used together with the <code>hreflang</code> attribute, the user agent may load the alternate in the <a href="#dfn-map-language">map's language</a>
           in place of the current content, as for an alternate in the map's projection, unless the current content is in that language: the language of the
           <code>rel=alternate</code> link whose destination is the current document (a document should list itself among its alternates), <span class="llm">else, for
           <a href="#dfn-remote-content">remote content</a>, the <a href="#attr-layer-srclang"><code>srclang</code></a> attribute of its
           <a href="#the-layer-element"><code>layer</code></a> element,</span> or, for
           <a href="#dfn-local-content">local content</a>, the <code>lang</code> attribute of its <a href="#the-layer-element"><code>layer</code></a> element.
         </p>
-        <p>
+        <p class="llm">
           The <a href="#dfn-map-language">map's language</a> is the language in which the user prefers the user agent to present its map interface, normally
           the language of the user agent's own interface.
         </p>
-        <p class="note"><em>A user agent might let authors choose the language of its map interface among those it supports, for example with the <code>lang</code>
-          attribute of the <code>mapviewer</code> or one of its ancestors, so that the map follows the language of the page; the map's language is then that one.</em></p>
+        <p class="note llm"><em>A user agent might let authors choose the language of its map interface among those it supports, for example with the <code>lang</code>
+          attribute of the <code>mapviewer</code> or one of its ancestors, so that the map follows the language of the page; the <a href="#dfn-map-language">map's language</a> is then that one.</em></p>
         <p>
           The <code>link/@title</code> value can be used in conjunction with <code>link[@rel=license]</code> as a string description of the link to the terms under which the MapML content is made available, while the
           <code>link/@href</code> value is used to link to an HTML document of the license terms. Note that there may be more than a single contributor to the information presented in a single extent, and it is therefore possible to have
@@ -3106,9 +3103,8 @@ start =
         </p>
         <p class="llm">
           A <a href="#the-feature-element"><code>feature</code></a>'s <code>featurecaption</code> children may be alternatives to one another in
-          different languages, as a <a href="#the-layer-element"><code>layer</code></a>'s <a href="#the-title-element"><code>title</code></a> elements may be:
-          the user agent captions the feature with the one whose language best matches the <a href="#dfn-map-language">map's language</a>, chosen as a
-          <code>title</code> is. As for a <code>title</code>, the language of a <code>featurecaption</code> is given by its <code>lang</code> attribute
+          different languages:
+          the user agent captions the feature with the one whose language best matches the <a href="#dfn-map-language">map's language</a>. The language of a <code>featurecaption</code> is given by its <code>lang</code> attribute
           or, without one, by that of its nearest ancestor that has one: for <a href="#dfn-local-content">local content</a>, the <code>feature</code>
           element, its <code>layer</code> element or one of their ancestors; for <a href="#dfn-remote-content">remote content</a>, such as a
           response to a query, the <a href="#the-mapml-element"><code>mapml</code></a> element of its document.
